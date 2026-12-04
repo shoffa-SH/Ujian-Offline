@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KuisKelas Offline - Kelas 1 SD sampai 3 SMA</title>
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--ink:#1D2B3A;--mut:#6B7A8C;--pri:#1F6FEB;--pri2:#0F4FB8;--ok:#1FA971;--bad:#E5484D;--yel:#F5B301;--line:#DDE5EE}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#1F6FEB,#0F4FB8);color:#fff;border-radius:18px;padding:22px;text-align:center}
+.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.9;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+h2{font-size:16px;margin:0 0 10px}
+label.t{font-size:13px;color:var(--mut);display:block;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;margin-bottom:8px;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn:active{background:var(--pri2)}.btn.sec{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}.btn.red{background:var(--bad)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;width:100%;background:var(--ok);transition:width .25s linear,background .25s}
+.q{font-size:18px;font-weight:600;line-height:1.45;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt:active{border-color:var(--pri)}.opt.ok{background:#E3F6EC;border-color:var(--ok)}.opt.bad{background:#FDE8E9;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{padding:12px;border-radius:12px;background:#FFF8E1;font-size:14px;line-height:1.5;margin-top:4px}
+.big{font-size:44px;text-align:center;margin:8px 0}
+.rank{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.rank.first{background:#FFF8E1;border-color:var(--yel)}
+.rank b{font-size:20px;width:30px;text-align:center}.rank .n{flex:1}.rank .s{font-weight:700;color:var(--pri)}
+.sm{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#E8F0FE;color:var(--pri2)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== BANK SOAL KELAS 5 (Kurikulum Merdeka, Fase C) ===== */
+function Q(m,q,c,w1,w2,w3,p){return{k:5,m:m,q:q,c:c,w:[w1,w2,w3],p:p}}
+function K(k){return function(m,q,c,w1,w2,w3,p){var o=Q(m,q,c,w1,w2,w3,p);o.k=k;return o}}
+const BANK=[
+// IPAS
+Q('IPAS','Proses berubahnya air laut menjadi uap air akibat panas matahari disebut ...','Evaporasi','Kondensasi','Presipitasi','Infiltrasi','Evaporasi adalah penguapan air karena pemanasan matahari.'),
+Q('IPAS','Uap air yang berubah menjadi titik-titik air dan membentuk awan disebut ...','Kondensasi','Evaporasi','Presipitasi','Transpirasi','Kondensasi terjadi saat uap air mendingin di udara.'),
+Q('IPAS','Turunnya air hujan dari awan ke permukaan bumi disebut ...','Presipitasi','Evaporasi','Kondensasi','Sublimasi','Presipitasi adalah jatuhnya air dari atmosfer, misalnya hujan.'),
+Q('IPAS','Pada rantai makanan padi, tikus, ular, elang, tikus berperan sebagai ...','Konsumen tingkat I','Produsen','Konsumen tingkat II','Pengurai','Tikus memakan produsen (padi), jadi tikus adalah konsumen tingkat I.'),
+Q('IPAS','Tumbuhan hijau disebut produsen karena ...','dapat membuat makanan sendiri','memakan hewan kecil','menguraikan sisa makhluk hidup','tidak butuh cahaya','Tumbuhan hijau membuat makanan sendiri lewat fotosintesis.'),
+Q('IPAS','Gaya yang menyebabkan buah mangga jatuh dari pohon ke tanah adalah gaya ...','gravitasi','magnet','pegas','gesek','Gaya gravitasi menarik benda ke pusat bumi.'),
+Q('IPAS','Makanan yang kita makan menyimpan energi dalam bentuk energi ...','kimia','bunyi','listrik','angin','Makanan menyimpan energi kimia yang diubah tubuh menjadi tenaga.'),
+Q('IPAS','Organ utama pernapasan manusia tempat pertukaran oksigen dan karbon dioksida adalah ...','paru-paru','lambung','jantung','ginjal','Paru-paru menukar oksigen dan karbon dioksida.'),
+Q('IPAS','Es batu yang berubah menjadi air saat dipanaskan mengalami perubahan wujud ...','mencair','menguap','membeku','mengembun','Mencair adalah perubahan wujud dari padat ke cair.'),
+Q('IPAS','Salah satu ciri zat cair adalah ...','bentuknya mengikuti wadah','bentuk dan volume tetap','mengisi seluruh ruangan','tidak dapat mengalir','Zat cair berbentuk sesuai wadah, volumenya tetap.'),
+// Matematika
+Q('Matematika','3/4 + 1/8 = ...','7/8','4/12','5/8','1','3/4 = 6/8, lalu 6/8 + 1/8 = 7/8.'),
+Q('Matematika','KPK dari 6 dan 8 adalah ...','24','12','48','2','Kelipatan 6: 6, 12, 18, 24. Kelipatan 8: 8, 16, 24. KPK = 24.'),
+Q('Matematika','FPB dari 12 dan 18 adalah ...','6','3','36','2','Faktor persekutuan terbesar 12 dan 18 adalah 6.'),
+Q('Matematika','Pecahan biasa dari 0,75 adalah ...','3/4','1/4','2/3','7/5','0,75 = 75/100 = 3/4.'),
+Q('Matematika','Volume kubus dengan rusuk 5 cm adalah ... cm³','125','25','75','15','V = s × s × s = 5 × 5 × 5 = 125 cm³.'),
+Q('Matematika','Keliling persegi panjang dengan panjang 8 cm dan lebar 5 cm adalah ... cm','26','40','13','21','K = 2 × (p + l) = 2 × 13 = 26 cm.'),
+Q('Matematika','Motor menempuh 60 km dalam 2 jam. Kecepatannya adalah ... km/jam','30','120','62','58','Kecepatan = jarak ÷ waktu = 60 ÷ 2 = 30 km/jam.'),
+Q('Matematika','25% dari 80 adalah ...','20','25','40','55','25% = 1/4, dan 1/4 × 80 = 20.'),
+Q('Matematika','Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah ... cm²','30','60','16','32','L = ½ × alas × tinggi = ½ × 10 × 6 = 30 cm².'),
+Q('Matematika','2/3 × 9 = ...','6','27','11','3','2/3 × 9 = 18/3 = 6.'),
+// Bahasa Indonesia
+Q('Bahasa Indonesia','Sinonim kata "pandai" adalah ...','pintar','bodoh','malas','lambat','Sinonim adalah kata yang maknanya sama atau mirip.'),
+Q('Bahasa Indonesia','Antonim kata "rajin" adalah ...','malas','tekun','giat','ulet','Antonim adalah kata yang berlawanan makna.'),
+Q('Bahasa Indonesia','Gagasan utama dalam sebuah paragraf disebut ...','ide pokok','judul','kesimpulan','kalimat penutup','Ide pokok adalah gagasan utama yang dibahas dalam paragraf.'),
+Q('Bahasa Indonesia','Penulisan kata baku yang benar adalah ...','apotek','apotik','apotheek','aptek','Menurut KBBI, bentuk bakunya adalah "apotek".'),
+Q('Bahasa Indonesia','Kalimat dengan huruf kapital yang tepat adalah ...','Ibu membeli buku di Jakarta.','ibu membeli buku di jakarta.','Ibu Membeli Buku Di Jakarta.','ibu Membeli buku di Jakarta.','Huruf kapital dipakai pada awal kalimat dan nama kota.'),
+Q('Bahasa Indonesia','Teks yang berisi urutan langkah membuat sesuatu disebut teks ...','prosedur','narasi','deskripsi','persuasi','Teks prosedur menjelaskan langkah-langkah secara berurutan.'),
+Q('Bahasa Indonesia','Kata ulang "buku-buku" menyatakan makna ...','banyak','sedikit','saling','pura-pura','Kata ulang ini bermakna jamak (banyak).'),
+Q('Bahasa Indonesia','Tanda baca di akhir kalimat tanya adalah ...','tanda tanya (?)','titik (.)','tanda seru (!)','koma (,)','Kalimat tanya diakhiri dengan tanda tanya.'),
+Q('Bahasa Indonesia','Kata dasar dari "menulis" adalah ...','tulis','nulis','menu','lis','Awalan me- + tulis menjadi menulis.'),
+Q('Bahasa Indonesia','Satu baris dalam puisi disebut ...','larik','bait','paragraf','bab','Larik adalah baris puisi, sedangkan bait adalah kumpulan larik.'),
+// Pendidikan Pancasila
+Q('Pendidikan Pancasila','Sila ke-3 Pancasila berbunyi ...','Persatuan Indonesia','Kemanusiaan yang adil dan beradab','Ketuhanan Yang Maha Esa','Keadilan sosial bagi seluruh rakyat Indonesia','Sila ke-3 berlambang pohon beringin.'),
+Q('Pendidikan Pancasila','Lambang sila ke-1 Pancasila adalah ...','bintang','rantai','pohon beringin','kepala banteng','Sila ke-1 (Ketuhanan Yang Maha Esa) berlambang bintang.'),
+Q('Pendidikan Pancasila','Bhinneka Tunggal Ika artinya ...','berbeda-beda tetapi tetap satu','satu untuk semua','bersatu kita teguh','gotong royong','Semboyan ini menggambarkan keberagaman yang menyatu.'),
+Q('Pendidikan Pancasila','Cara terbaik mengambil keputusan bersama di kelas adalah ...','musyawarah untuk mufakat','memaksakan kehendak','menang sendiri','menunjuk teman terdekat','Sila ke-4 mengajarkan musyawarah dalam mengambil keputusan.'),
+Q('Pendidikan Pancasila','Contoh kewajiban siswa di sekolah adalah ...','mematuhi tata tertib sekolah','mendapat pendidikan yang baik','bermain bersama teman','mendapat perlindungan guru','Kewajiban adalah sesuatu yang harus dilakukan, misalnya menaati tata tertib.'),
+Q('Pendidikan Pancasila','Contoh hak anak adalah ...','mendapat pendidikan','melaksanakan piket kelas','menaati peraturan','membuang sampah pada tempatnya','Hak adalah sesuatu yang kita terima, misalnya hak mendapat pendidikan.'),
+Q('Pendidikan Pancasila','Kerja bakti membersihkan lingkungan merupakan contoh sikap ...','gotong royong','egois','individualis','acuh tak acuh','Gotong royong adalah bekerja bersama untuk kepentingan bersama.'),
+Q('Pendidikan Pancasila','Sila ke-5 Pancasila berbunyi ...','Keadilan sosial bagi seluruh rakyat Indonesia','Persatuan Indonesia','Kemanusiaan yang adil dan beradab','Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan','Sila ke-5 berlambang padi dan kapas.'),
+Q('Pendidikan Pancasila','Sikap menghargai teman yang berbeda agama disebut ...','toleransi','diskriminasi','egoisme','fanatisme','Toleransi adalah sikap menghargai perbedaan.'),
+Q('Pendidikan Pancasila','Hari Lahir Pancasila diperingati setiap tanggal ...','1 Juni','17 Agustus','2 Mei','28 Oktober','Pada 1 Juni 1945 Bung Karno menyampaikan gagasan dasar negara.')
+];
+
+/* ===== SOAL KELAS 1-4 dan 6-12 ===== */
+(function(){
+function add(k,list){var f=K(k);list.forEach(function(a){BANK.push(f.apply(null,a))})}
+var MT='Matematika',BI='Bahasa Indonesia',PK='Pendidikan Pancasila',SD='Sains Dasar',IP='IPAS',IA='IPA',IS='IPS';
+add(1,[
+[MT,'5 + 3 = ...','8','7','9','6','Lima ditambah tiga sama dengan delapan.'],
+[MT,'Bilangan setelah 19 adalah ...','20','18','21','10','Setelah 19 adalah 20.'],
+[MT,'10 - 4 = ...','6','5','7','14','Sepuluh dikurangi empat sama dengan enam.'],
+[MT,'Roda sepeda berbentuk ...','lingkaran','persegi','segitiga','persegi panjang','Roda berbentuk bulat, yaitu lingkaran.'],
+[BI,'Huruf vokal adalah ...','a, i, u, e, o','b, c, d, f, g','k, l, m, n, p','r, s, t, w, y','Huruf vokal ada lima: a, i, u, e, o.'],
+[BI,'Huruf awal pada kata "BOLA" adalah ...','B','O','L','A','Kata BOLA diawali huruf B.'],
+[PK,'Bendera Indonesia berwarna ...','merah dan putih','merah dan biru','putih dan hijau','kuning dan hitam','Bendera Merah Putih berwarna merah di atas putih.'],
+['PJOK','Gerak dasar berjalan dilakukan dengan menggunakan ...','kaki','kepala','mata','telinga','Berjalan menggunakan kedua kaki.']
+]);
+add(2,[
+[MT,'25 + 17 = ...','42','32','41','52','25 + 17 = 42.'],
+[MT,'6 × 3 = ...','18','9','12','24','Enam dikali tiga sama dengan delapan belas.'],
+[MT,'Satu jam sama dengan ... menit','60','30','100','24','1 jam = 60 menit.'],
+[MT,'50 - 26 = ...','24','26','34','76','50 - 26 = 24.'],
+[BI,'Lawan kata "besar" adalah ...','kecil','tinggi','luas','panjang','Antonim besar adalah kecil.'],
+[BI,'Kata yang termasuk kata benda adalah ...','meja','berlari','cantik','makan','Meja adalah nama benda.'],
+[PK,'Sila ke-2 Pancasila berlambang ...','rantai','bintang','pohon beringin','kepala banteng','Sila kedua berlambang rantai.'],
+['PJOK','Sebelum berolahraga sebaiknya kita melakukan ...','pemanasan','tidur siang','makan banyak','mandi','Pemanasan menyiapkan otot agar tidak cedera.']
+]);
+add(3,[
+[MT,'7 × 8 = ...','56','54','48','63','7 × 8 = 56.'],
+[MT,'144 ÷ 12 = ...','12','14','11','10','12 × 12 = 144, jadi 144 ÷ 12 = 12.'],
+[MT,'Keliling persegi dengan sisi 6 cm adalah ... cm','24','12','36','18','K = 4 × sisi = 4 × 6 = 24 cm.'],
+[MT,'Pecahan yang senilai dengan 1/2 adalah ...','2/4','1/4','2/3','3/5','1/2 = 2/4 (pembilang dan penyebut dikali 2).'],
+[BI,'Kata yang termasuk kata kerja adalah ...','menari','meja','indah','besar','Menari menyatakan perbuatan.'],
+[IP,'Hewan pemakan tumbuhan disebut ...','herbivora','karnivora','omnivora','insektivora','Herbivora adalah pemakan tumbuhan.'],
+[IP,'Bagian tumbuhan yang menyerap air dari dalam tanah adalah ...','akar','daun','batang','bunga','Akar menyerap air dan zat hara dari tanah.'],
+[PK,'Sila ke-4 Pancasila berlambang ...','kepala banteng','pohon beringin','padi dan kapas','rantai','Sila ke-4 berlambang kepala banteng.']
+]);
+add(4,[
+[MT,'3/5 + 1/5 = ...','4/5','4/10','2/5','3/10','Penyebut sama, jadi pembilang dijumlahkan: 3 + 1 = 4.'],
+[MT,'Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah ... cm²','60','34','17','120','L = p × l = 12 × 5 = 60 cm².'],
+[MT,'Pembulatan 3.482 ke ratusan terdekat adalah ...','3.500','3.400','3.480','3.000','Angka puluhan 8 (5 atau lebih), jadi ratusan naik menjadi 3.500.'],
+[MT,'Besar sudut siku-siku adalah ...','90°','45°','180°','60°','Sudut siku-siku besarnya 90 derajat.'],
+[BI,'Teks yang menggambarkan suatu objek secara rinci disebut teks ...','deskripsi','prosedur','narasi','persuasi','Teks deskripsi melukiskan objek secara terperinci.'],
+[IP,'Kipas angin mengubah energi listrik menjadi energi ...','gerak','kimia','bunyi','potensial','Baling-baling kipas bergerak, jadi energi geraklah hasilnya.'],
+[IP,'Ban sepeda dibuat bergerigi agar gaya gesek menjadi ...','lebih besar','lebih kecil','hilang','tetap nol','Gerigi memperbesar gaya gesek sehingga ban tidak mudah slip.'],
+[PK,'Teks Proklamasi Kemerdekaan Indonesia dibacakan oleh ...','Ir. Soekarno','Moh. Hatta','Ki Hajar Dewantara','Sutan Sjahrir','Proklamasi dibacakan Soekarno pada 17 Agustus 1945.']
+]);
+add(6,[
+[MT,'Volume tabung dengan jari-jari 7 cm dan tinggi 10 cm (π = 22/7) adalah ... cm³','1.540','154','440','3.080','V = π × r² × t = 22/7 × 49 × 10 = 1.540.'],
+[MT,'Rata-rata dari 6, 8, 10, dan 12 adalah ...','9','8','10','36','Jumlah 36 dibagi 4 data = 9.'],
+[MT,'Hasil dari -5 + 8 adalah ...','3','-3','13','-13','Dari -5 naik 8 langkah menjadi 3.'],
+[MT,'Luas lingkaran berjari-jari 14 cm (π = 22/7) adalah ... cm²','616','88','308','44','L = π × r² = 22/7 × 196 = 616.'],
+[BI,'Ungkapan "panjang tangan" berarti ...','suka mencuri','rajin bekerja','tinggi hati','suka menolong','Panjang tangan adalah ungkapan untuk orang yang suka mencuri.'],
+[IP,'Planet yang paling dekat dengan Matahari adalah ...','Merkurius','Venus','Bumi','Mars','Merkurius adalah planet terdekat dari Matahari.'],
+[IP,'Pada metamorfosis kupu-kupu, setelah tahap ulat adalah ...','kepompong','telur','nimfa','kupu-kupu dewasa','Urutannya: telur, ulat, kepompong, kupu-kupu dewasa.'],
+[PK,'Lembaga negara yang berwenang membentuk undang-undang bersama presiden adalah ...','DPR','MA','BPK','KPK','DPR memegang kekuasaan membentuk undang-undang.']
+]);
+add(7,[
+[MT,'(-3) × (-4) = ...','12','-12','7','-7','Negatif dikali negatif hasilnya positif.'],
+[MT,'Nilai x pada 2x + 5 = 11 adalah ...','3','2','8','6','2x = 6, maka x = 3.'],
+[MT,'Bilangan prima di antara pilihan berikut adalah ...','13','15','21','27','13 hanya habis dibagi 1 dan 13.'],
+[IA,'Satuan SI untuk massa adalah ...','kilogram','newton','liter','joule','Satuan baku massa adalah kilogram (kg).'],
+[IA,'Organel sel tempat berlangsungnya fotosintesis adalah ...','kloroplas','mitokondria','ribosom','nukleus','Kloroplas mengandung klorofil untuk fotosintesis.'],
+[IA,'Perubahan wujud padat langsung menjadi gas disebut ...','menyublim','mengembun','melebur','membeku','Menyublim adalah padat langsung menjadi gas, misalnya kapur barus.'],
+[BI,'Kata "kreatif" termasuk kelas kata ...','adjektiva','nomina','verba','adverbia','Kreatif menyatakan sifat, jadi kata sifat (adjektiva).'],
+[IS,'Kegiatan menukar barang dengan barang disebut ...','barter','jual beli','kredit','investasi','Barter adalah pertukaran barang tanpa uang.']
+]);
+add(8,[
+[MT,'Gradien garis y = 3x + 2 adalah ...','3','2','5','1/3','Pada y = mx + c, gradien m = 3.'],
+[MT,'Sisi siku-siku segitiga 3 cm dan 4 cm, maka sisi miringnya ... cm','5','7','6','12','3² + 4² = 25, akar 25 = 5.'],
+[MT,'Rumus keliling lingkaran adalah ...','2πr','πr²','πd²','½πr','Keliling = 2 × π × r.'],
+[IA,'Rumus tekanan adalah ...','P = F / A','P = F × A','P = F + A','P = A / F','Tekanan adalah gaya dibagi luas bidang tekan.'],
+[IA,'Pembuluh darah yang membawa darah keluar dari jantung adalah ...','arteri','vena','kapiler','limfa','Arteri membawa darah dari jantung ke seluruh tubuh.'],
+[IA,'Satuan frekuensi adalah ...','hertz','joule','watt','pascal','Frekuensi diukur dalam hertz (Hz).'],
+[BI,'Kalimat "Ia berlari bagai kijang" menggunakan majas ...','simile','metafora','hiperbola','personifikasi','Simile membandingkan langsung memakai kata bagai/seperti.'],
+[IS,'Proklamasi kemerdekaan Indonesia dibacakan pada ...','17 Agustus 1945','1 Juni 1945','28 Oktober 1928','20 Mei 1908','Proklamasi dibacakan pada 17 Agustus 1945.']
+]);
+add(9,[
+[MT,'Akar-akar persamaan x² - 5x + 6 = 0 adalah ...','2 dan 3','1 dan 6','-2 dan -3','-1 dan 6','(x - 2)(x - 3) = 0, maka x = 2 atau x = 3.'],
+[MT,'Nilai dari 2⁵ adalah ...','32','10','25','16','2 × 2 × 2 × 2 × 2 = 32.'],
+[MT,'Rumus volume bola adalah ...','4/3 πr³','πr²','4πr²','1/3 πr²t','Volume bola = 4/3 × π × r³.'],
+[IA,'Hukum Ohm dirumuskan ...','V = I × R','V = I / R','V = R / I','V = I + R','Tegangan sama dengan kuat arus dikali hambatan.'],
+[IA,'Persilangan Aa × Aa menghasilkan fenotipe dominan : resesif = ...','3 : 1','1 : 1','2 : 1','1 : 3','Keturunan: AA, Aa, Aa (dominan) dan aa (resesif), jadi 3 : 1.'],
+[IA,'Larutan dengan pH kurang dari 7 bersifat ...','asam','basa','netral','garam','pH di bawah 7 bersifat asam.'],
+[BI,'Struktur teks eksposisi diawali dengan ...','tesis','argumentasi','penegasan ulang','orientasi','Urutan: tesis, argumentasi, penegasan ulang.'],
+[IS,'Organisasi pergerakan nasional yang berdiri tahun 1908 adalah ...','Budi Utomo','Sarekat Islam','Indische Partij','PNI','Budi Utomo berdiri 20 Mei 1908 (Hari Kebangkitan Nasional).']
+]);
+add(10,[
+[MT,'Nilai dari log₂ 8 adalah ...','3','2','4','8','2³ = 8, jadi log₂ 8 = 3.'],
+[MT,'Jika f(x) = 2x + 1, maka f(3) = ...','7','6','5','9','f(3) = 2 × 3 + 1 = 7.'],
+[MT,'Nilai sin 30° adalah ...','1/2','√3/2','1','√2/2','Sin 30° = 1/2.'],
+['Fisika','Satuan gaya dalam SI adalah ...','newton','joule','watt','pascal','Gaya diukur dalam newton (N).'],
+['Fisika','Hukum I Newton disebut juga hukum ...','kelembaman','aksi-reaksi','gravitasi','percepatan','Benda mempertahankan keadaannya, itulah kelembaman (inersia).'],
+['Kimia','Nomor atom menunjukkan jumlah ...','proton','neutron','nukleon','orbital','Nomor atom = jumlah proton dalam inti atom.'],
+['Biologi','Organel penghasil energi (ATP) dalam sel adalah ...','mitokondria','ribosom','lisosom','badan golgi','Mitokondria adalah pusat respirasi sel penghasil ATP.'],
+['Ekonomi','Masalah kelangkaan timbul karena ...','kebutuhan tak terbatas, sumber daya terbatas','kebutuhan terbatas, sumber daya tak terbatas','kebutuhan dan sumber daya tak terbatas','kebutuhan dan sumber daya terbatas','Kelangkaan: keinginan manusia tak terbatas, sumber daya terbatas.']
+]);
+add(11,[
+[MT,'Turunan dari f(x) = x³ adalah ...','3x²','x²','3x','x⁴/4','Turunan xⁿ adalah n·xⁿ⁻¹, jadi 3x².'],
+[MT,'Suku ke-10 barisan 2, 5, 8, ... adalah ...','29','28','30','32','Un = a + (n-1)b = 2 + 9 × 3 = 29.'],
+[MT,'Peluang muncul mata dadu genap pada pelemparan satu dadu adalah ...','1/2','1/3','1/6','2/3','Ada 3 mata genap dari 6, jadi 3/6 = 1/2.'],
+['Fisika','Rumus energi kinetik adalah ...','Ek = ½mv²','Ek = mgh','Ek = mv','Ek = F/s','Energi kinetik = setengah massa dikali kuadrat kecepatan.'],
+['Fisika','Hukum Archimedes menjelaskan adanya gaya ...','apung (angkat ke atas)','gesek','sentripetal','pegas','Benda dalam fluida mengalami gaya ke atas sebesar berat fluida yang dipindahkan.'],
+['Kimia','Jika konsentrasi pereaksi ditambah, kesetimbangan bergeser ke ...','arah produk','arah pereaksi','tidak bergeser','arah fase gas','Menurut Le Chatelier, sistem menggeser ke sisi yang mengurangi gangguan.'],
+['Biologi','Keping darah yang berperan dalam pembekuan darah adalah ...','trombosit','eritrosit','leukosit','plasma','Trombosit (platelet) membantu pembekuan darah.'],
+[BI,'Unsur intrinsik novel yang menggambarkan waktu dan tempat kejadian disebut ...','latar','tema','alur','amanat','Latar meliputi tempat, waktu, dan suasana.']
+]);
+add(12,[
+[MT,'Nilai lim x→2 (x² - 4)/(x - 2) adalah ...','4','0','2','tak terhingga','(x² - 4)/(x - 2) = x + 2, jadi limitnya 4.'],
+[MT,'Hasil ∫ 2x dx adalah ...','x² + C','2x² + C','x + C','2 + C','Integral 2x adalah x² ditambah konstanta.'],
+[MT,'Banyak kombinasi memilih 2 dari 5 orang adalah ...','10','20','5','25','C(5,2) = (5 × 4)/(2 × 1) = 10.'],
+['Fisika','Efek fotolistrik membuktikan bahwa cahaya bersifat ...','partikel (foton)','gelombang mekanik','gelombang longitudinal','tidak bermassa dan tidak berenergi','Cahaya terdiri dari paket energi yang disebut foton.'],
+['Kimia','Bilangan oksidasi atom O dalam H₂O adalah ...','-2','+2','0','-1','Pada senyawa umumnya, oksigen bermuatan -2.'],
+['Biologi','Pembentukan protein di ribosom berdasarkan mRNA disebut ...','translasi','transkripsi','replikasi','mutasi','Translasi: penerjemahan kode mRNA menjadi rantai asam amino.'],
+['Sejarah','Dekrit Presiden 5 Juli 1959 menyatakan kembali ke ...','UUD 1945','UUDS 1950','Konstitusi RIS','Piagam Jakarta','Dekrit menetapkan berlakunya kembali UUD 1945.'],
+[BI,'Hikayat termasuk karya sastra ...','lama (klasik)','modern','kontemporer','asing','Hikayat adalah prosa Melayu klasik.']
+]);
+
+var BS='Bahasa Sunda',EN='Bahasa Inggris',IF='Informatika';
+add(1,[[BS,'Dalam bahasa Sunda, "cai" artinya ...','air','api','nasi','angin','Cai = air.'],[BS,'Dalam bahasa Sunda, "sangu" artinya ...','nasi','air','ikan','sayur','Sangu = nasi.']]);
+add(2,[[BS,'"Wilujeng enjing" artinya ...','selamat pagi','selamat malam','selamat siang','selamat sore','Enjing = pagi.'],[BS,'"Hatur nuhun" artinya ...','terima kasih','maaf','permisi','selamat tinggal','Hatur nuhun adalah ungkapan terima kasih.']]);
+add(3,[[BS,'Angka 3 dalam bahasa Sunda adalah ...','tilu','hiji','dua','opat','Hiji = 1, dua = 2, tilu = 3, opat = 4.'],[BS,'Dalam bahasa Sunda, "leutik" artinya ...','kecil','besar','tinggi','jauh','Leutik = kecil, lawan katanya gede (besar).']]);
+add(4,[[BS,'Alat musik tradisional Jawa Barat dari bambu yang dimainkan dengan cara digoyangkan adalah ...','angklung','sasando','kolintang','gong','Angklung berasal dari Jawa Barat dan terbuat dari bambu.'],[BS,'Ibu kota Provinsi Jawa Barat adalah ...','Bandung','Bogor','Bekasi','Cirebon','Ibu kota Jawa Barat adalah Kota Bandung.']]);
+add(5,[[BS,'Tari tradisional khas Jawa Barat adalah ...','Jaipongan','Saman','Pendet','Kecak','Jaipongan adalah tari kreasi khas Sunda.'],[BS,'Dalam bahasa Sunda, "indung" artinya ...','ibu','ayah','kakak','nenek','Indung = ibu.']]);
+add(6,[[BS,'Dalam undak-usuk basa Sunda, kata "tuang" (makan) termasuk ragam ...','lemes (halus)','loma (akrab)','kasar','tidak termasuk ragam apa pun','Tuang dipakai untuk menghormati orang lain, termasuk ragam lemes.'],[BS,'Senjata tradisional khas Sunda adalah ...','kujang','rencong','mandau','badik','Kujang adalah senjata tradisional khas Sunda.']]);
+add(7,[[BS,'Dalam bahasa Sunda, "abdi" artinya ...','saya (bentuk halus)','kamu','dia','kami semua','Abdi dipakai untuk menyebut diri sendiri secara halus.'],[BS,'Aksara tradisional masyarakat Sunda disebut ...','Aksara Sunda','Hanacaraka','Lontara','Rejang','Aksara Sunda adalah aksara tradisional Sunda.']]);
+add(8,[[BS,'Ungkapan "punten" dalam bahasa Sunda biasa digunakan untuk ...','permisi atau meminta maaf','mengucapkan selamat','berpamitan pulang','menolak ajakan','Punten dipakai untuk permisi atau meminta maaf.'],[BS,'Puisi tradisional Sunda yang terikat guru wilangan dan guru lagu disebut ...','pupuh','haiku','gurindam','syair','Pupuh adalah bentuk puisi tradisional Sunda.']]);
+add(9,[[BS,'Cerita rakyat Jawa Barat tentang asal usul Gunung Tangkuban Parahu adalah ...','Sangkuriang','Malin Kundang','Roro Jonggrang','Timun Mas','Legenda Sangkuriang berkaitan dengan Tangkuban Parahu.'],[BS,'Alat musik petik tradisional Sunda adalah ...','kacapi','sasando','sampe','kolintang','Kacapi adalah alat musik petik khas Sunda.']]);
+add(10,[[BS,'Kalimat "Abdi bade ka sakola" artinya ...','Saya akan ke sekolah','Saya sudah pulang dari sekolah','Kami sedang belajar','Dia akan ke pasar','Bade = akan, sakola = sekolah.'],[BS,'Dalam bahasa Sunda, "ayeuna" artinya ...','sekarang','kemarin','besok','nanti','Ayeuna = sekarang.']]);
+add(11,[[BS,'Wawacan adalah karya sastra Sunda berbentuk ...','cerita panjang berbentuk puisi (pupuh)','drama modern','berita','naskah pidato','Wawacan adalah cerita panjang yang ditembangkan dengan pupuh.'],[BS,'Dalam bahasa Sunda, "lembur" artinya ...','kampung atau desa','kebun','sungai','gunung','Lembur = kampung atau desa.']]);
+add(12,[[BS,'Sisindiran dalam sastra Sunda berbentuk ...','puisi bersampiran (cangkang) dan isi','drama','cerita pendek','biografi','Sisindiran terdiri atas cangkang (sampiran) dan eusi (isi).'],[BS,'Dalam bahasa Sunda, "geulis" artinya ...','cantik','tampan','besar','pintar','Geulis = cantik, sedangkan kasep = tampan.']]);
+add(7,[[EN,'What is the plural form of "child"?','children','childs','childes','childrens','The plural of child is children.'],[IF,'Perangkat keras untuk memasukkan data ke komputer disebut perangkat ...','input','output','proses','penyimpanan','Contoh perangkat input: keyboard dan mouse.']]);
+add(8,[[EN,'Choose the correct sentence.','She goes to school every day.','She go to school every day.','She going to school every day.','She goed to school every day.','Subjek orang ketiga tunggal memakai verb + s/es.'],[IF,'Alamat unik perangkat dalam jaringan internet disebut ...','alamat IP','sandi (password)','kode pos','nomor seri','Alamat IP mengidentifikasi perangkat di jaringan.']]);
+add(9,[[EN,'The past tense of "write" is ...','wrote','writed','written','writes','Write - wrote - written.'],[IF,'Langkah logis dan berurutan untuk menyelesaikan masalah disebut ...','algoritma','basis data','jaringan','enkripsi','Algoritma adalah urutan langkah penyelesaian masalah.']]);
+add(10,[[EN,'"I have lived here since 2020." Tense yang dipakai adalah ...','present perfect','simple past','present continuous','past perfect','Have + past participle dengan since menandakan present perfect.'],[IF,'Sistem bilangan yang digunakan komputer untuk memproses data adalah ...','biner','desimal','romawi','pecahan','Komputer memakai angka 0 dan 1 (biner).']]);
+add(11,[[EN,'Synonym of "enormous" is ...','huge','tiny','narrow','quiet','Enormous berarti sangat besar, sama dengan huge.'],[IF,'Kepanjangan dari HTML adalah ...','HyperText Markup Language','HighText Machine Language','HyperTool Markup Language','HyperText Making Language','HTML adalah bahasa markah untuk membuat halaman web.']]);
+add(12,[[EN,'"If I had more time, I would travel the world." Kalimat ini adalah conditional type ...','2','1','3','0','If + past simple, would + verb adalah conditional type 2.'],[IF,'Kriptografi digunakan untuk ...','mengamankan data dengan enkripsi','mempercepat internet','memperbesar penyimpanan','mengubah tampilan web','Kriptografi mengubah pesan menjadi kode agar aman.']]);
+})();
+
+/* ===== STATE & UTIL ===== */
+const TIME=20;
+const S={names:['Pemain 1'],kelas:5,mapel:'Semua',n:5,players:[],queue:[],i:0,scores:[],right:[],cur:null,t0:0,timer:null};
+const app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var custom=load('kk_custom',[]);
+function allQ(){return BANK.concat(custom)}
+function poolK(){return allQ().filter(function(q){return q.k===S.kelas})}
+function mapelList(){var m=['Semua'];poolK().forEach(function(q){if(m.indexOf(q.m)<0)m.push(q.m)});return m}
+function readNames(){var e=document.querySelectorAll('.nm');if(e.length)S.names=Array.prototype.map.call(e,function(x){return x.value})}
+
+/* ===== BERANDA ===== */
+function home(){
+  clearInterval(S.timer);
+  var total=allQ().length;var ml=mapelList();if(ml.indexOf(S.mapel)<0)S.mapel='Semua';var pk=poolK().filter(function(q){return S.mapel==='Semua'||q.m===S.mapel}).length;
+  app.innerHTML='<div class="hero"><h1>🎯 KuisKelas Offline</h1><p>Kuis kompetisi Kelas 1 SD sampai Kelas 3 SMA • tanpa internet, tanpa kuota</p></div>'+
+  '<div class="card"><h2>👥 Pemain / Tim ('+S.names.length+' dari maks. 30)</h2>'+
+  S.names.map(function(n,i){return '<input class="nm" maxlength="20" placeholder="Nama pemain '+(i+1)+'" value="'+esc(n)+'">'}).join('')+
+  '<div class="row"><button class="btn sec" onclick="addP(1)">+1</button><button class="btn sec" onclick="addP(5)">+5</button><button class="btn sec" onclick="delP()">−1</button></div></div>'+
+  '<div class="card"><h2>🎓 Pilih Kelas</h2><div class="chips">'+
+  [1,2,3,4,5,6,7,8,9,10,11,12].map(function(k){return '<span class="chip'+(S.kelas===k?' on':'')+'" onclick="setK('+k+')">'+k+'</span>'}).join('')+'</div>'+
+  '<div class="sm" style="margin-top:8px;text-align:left">Kelas 1-6 = SD • 7-9 = SMP • 10-12 = SMA</div></div>'+
+  '<div class="card"><h2>📚 Mata Pelajaran (Kelas '+S.kelas+')</h2><div class="chips">'+
+  ml.map(function(m){return '<span class="chip'+(S.mapel===m?' on':'')+'" onclick="setM(\''+m+'\')">'+m+'</span>'}).join('')+'</div>'+
+  '<label class="t">Jumlah soal per pemain</label><div class="chips">'+
+  [1,3,5,10].map(function(n){return '<span class="chip'+(S.n===n?' on':'')+'" onclick="setN('+n+')">'+n+' soal</span>'}).join('')+'</div>'+
+  '<div class="sm" style="text-align:left">Tersedia '+pk+' soal untuk pilihan ini. Total giliran: '+(S.n*S.names.length)+'. Jika soal kurang, soal akan diulang atau tambahkan lewat Mode Guru.</div></div>'+
+  '<button class="btn" onclick="start()">▶ Mulai Kuis</button>'+
+  '<button class="btn sec" onclick="guru()">🧑‍🏫 Mode Guru: Tambah Soal</button>'+
+  '<div class="sm">Mata pelajaran mengacu Kurikulum Merdeka dan muatan lokal Jawa Barat • '+total+' soal tersimpan di perangkat</div>';
+}
+function addP(k){readNames();for(var j=0;j<k&&S.names.length<30;j++)S.names.push('Pemain '+(S.names.length+1));home()}
+function delP(){readNames();if(S.names.length>1)S.names.pop();home()}
+function setK(k){readNames();S.kelas=k;S.mapel='Semua';home()}
+function setM(m){readNames();S.mapel=m;home()}
+function setN(n){readNames();S.n=n;home()}
+
+/* ===== PERMAINAN ===== */
+function start(){
+  readNames();
+  var names=S.names.map(function(s,i){return s.trim()||('Pemain '+(i+1))});
+  S.players=names;
+  var pool=allQ().filter(function(q){return q.k===S.kelas&&(S.mapel==='Semua'||q.m===S.mapel)});
+  var total=S.n*names.length,queue=[];
+  while(queue.length<total)queue=queue.concat(shuffle(pool));
+  S.queue=queue.slice(0,total);S.i=0;
+  S.scores=names.map(function(){return 0});S.right=names.map(function(){return 0});
+  next();
+}
+function next(){
+  if(S.i>=S.queue.length)return result();
+  if(S.players.length>1){
+    var p=S.i%S.players.length;
+    app.innerHTML='<div class="card" style="text-align:center;margin-top:60px"><div class="big">📱</div><h2>Giliran</h2><div style="font-size:28px;font-weight:700;color:var(--pri)">'+esc(S.players[p])+'</div><p style="color:var(--mut)">Serahkan HP ke pemain ini, lalu tekan siap.</p><button class="btn" onclick="ask()">Siap!</button></div>';
+  }else ask();
+}
+function ask(){
+  var q=S.queue[S.i];
+  var opts=shuffle([q.c].concat(q.w).map(function(t,k){return{t:t,c:k===0}}));
+  S.cur={q:q,opts:opts,p:S.i%S.players.length,picked:-2,gain:0};
+  S.t0=Date.now();
+  qView();
+  clearInterval(S.timer);
+  S.timer=setInterval(tick,250);
+}
+function qView(){
+  var c=S.cur,q=c.q,done=c.picked!==-2;
+  var h='<div class="top"><span>Soal '+(S.i+1)+'/'+S.queue.length+'</span><span class="tag">'+esc(q.m)+'</span></div>'+
+  '<div class="card" style="margin-top:10px"><div class="top"><b style="color:var(--ink)">'+esc(S.players[c.p])+'</b><span>Skor: <b id="sc">'+S.scores[c.p]+'</b></span></div>'+
+  '<div class="bar"><div id="tb"></div></div><div class="top"><span></span><span id="tt">⏱ '+TIME+'</span></div>'+
+  '<div class="q">'+esc(q.q)+'</div>';
+  c.opts.forEach(function(o,i){
+    var cls='opt';
+    if(done){if(o.c)cls+=' ok';else if(i===c.picked)cls+=' bad'}
+    h+='<button class="'+cls+'" '+(done?'disabled':'')+' onclick="pick('+i+')">'+String.fromCharCode(65+i)+'. '+esc(o.t)+'</button>';
+  });
+  if(done){
+    var good=c.picked>=0&&c.opts[c.picked].c;
+    h+='<div class="fb"><b>'+(good?'✅ Benar! +'+c.gain+' poin':(c.picked===-1?'⏰ Waktu habis.':'❌ Belum tepat.'))+'</b><br>'+esc(q.p)+'</div>'+
+    '<button class="btn" onclick="S.i++;next()">'+(S.i+1>=S.queue.length?'Lihat Hasil 🏆':'Lanjut ➜')+'</button>';
+  }
+  h+='</div>';
+  app.innerHTML=h;
+  if(!done)tick();
+}
+function tick(){
+  var left=Math.max(0,TIME-(Date.now()-S.t0)/1000);
+  var tb=document.getElementById('tb'),tt=document.getElementById('tt');
+  if(tb){tb.style.width=(left/TIME*100)+'%';tb.style.background=left<6?'var(--bad)':(left<12?'var(--yel)':'var(--ok)')}
+  if(tt)tt.textContent='⏱ '+Math.ceil(left);
+  if(left<=0)pick(-1);
+}
+function pick(i){
+  var c=S.cur;if(c.picked!==-2)return;
+  clearInterval(S.timer);
+  var left=Math.max(0,TIME-(Date.now()-S.t0)/1000);
+  c.picked=i;
+  if(i>=0&&c.opts[i].c){c.gain=100+Math.round(left/TIME*50);S.scores[c.p]+=c.gain;S.right[c.p]++}
+  qView();
+}
+
+/* ===== HASIL ===== */
+function result(){
+  clearInterval(S.timer);
+  var order=S.players.map(function(n,i){return{n:n,s:S.scores[i],r:S.right[i]}}).sort(function(a,b){return b.s-a.s});
+  var med=['🥇','🥈','🥉'];
+  var h='<div class="hero"><h1>🏆 Hasil Kuis</h1><p>'+(order.length>1?'Selamat untuk '+esc(order[0].n)+'!':'Skor akhirmu')+'</p></div><div class="card">';
+  order.forEach(function(o,i){
+    h+='<div class="rank'+(i===0?' first':'')+'"><b>'+(med[i]||(i+1))+'</b><div class="n">'+esc(o.n)+'<br><small style="color:var(--mut)">Benar '+o.r+' dari '+S.n+' soal</small></div><div class="s">'+o.s+'</div></div>';
+  });
+  h+='</div><button class="btn" onclick="start()">🔄 Main Lagi (pengaturan sama)</button><button class="btn sec" onclick="home()">🏠 Beranda</button>';
+  app.innerHTML=h;
+}
+
+/* ===== MODE GURU ===== */
+function guru(){
+  app.innerHTML='<div class="hero"><h1>🧑‍🏫 Mode Guru</h1><p>Tambah soal buatan sendiri (tersimpan di HP ini)</p></div>'+
+  '<div class="card"><label class="t">Kelas</label><select id="gk">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(k){return '<option value="'+k+'"'+(k===S.kelas?' selected':'')+'>Kelas '+k+'</option>'}).join('')+'</select>'+
+  '<label class="t">Mata pelajaran</label><input id="gm" placeholder="contoh: Matematika">'+
+  '<label class="t">Pertanyaan</label><textarea id="gq" rows="3"></textarea>'+
+  '<label class="t">Jawaban benar</label><input id="gc">'+
+  '<label class="t">3 jawaban pengecoh</label><input id="g1"><input id="g2"><input id="g3">'+
+  '<label class="t">Pembahasan singkat</label><input id="gp">'+
+  '<button class="btn" onclick="saveQ()">💾 Simpan Soal</button></div>'+
+  '<div class="card"><b>'+custom.length+' soal tambahan</b> tersimpan.'+
+  (custom.length?'<button class="btn red" onclick="if(confirm(\'Hapus semua soal tambahan?\')){custom=[];save(\'kk_custom\',custom);guru()}">Hapus Semua Soal Tambahan</button>':'')+'</div>'+
+  '<button class="btn sec" onclick="home()">← Kembali</button>';
+}
+function saveQ(){
+  var g=function(id){return document.getElementById(id).value.trim()};
+  if(!g('gq')||!g('gc')||!g('g1')||!g('g2')||!g('g3')){alert('Lengkapi pertanyaan, jawaban benar, dan 3 pengecoh.');return}
+  var nq=Q(g('gm')||'Umum',g('gq'),g('gc'),g('g1'),g('g2'),g('g3'),g('gp')||'Jawaban benar: '+g('gc'));nq.k=parseInt(g('gk'),10);custom.push(nq);
+  save('kk_custom',custom);alert('Soal tersimpan!');guru();
+}
+home();
+</script>
+</body>
+</html>
